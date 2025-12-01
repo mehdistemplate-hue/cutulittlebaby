@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>For Her — A Royal Birthday</title>
+  <meta name="description" content="A premium royal-themed single-file birthday website. Replace /images placeholders with your photos." />
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg-1: #041029; /* deep navy */
+      --bg-2: #08172a;
+      --card: rgba(255,255,255,0.03);
+      --muted: #bfcbd6;
+      --gold-1: #dcb86a;
+      --gold-2: #ffd37a;
+      --glass: rgba(255,255,255,0.02);
+      --radius:18px;
+      --max-width:1200px;
+      --serif: 'Playfair Display', serif;
+      --sans: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, Arial;
+    }
+
+    /* Reset & base */
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:var(--sans);
+      color:#f1f6fb;
+      background:radial-gradient(1200px 600px at 10% 10%, rgba(12,26,44,0.35), transparent),
+                 linear-gradient(180deg,var(--bg-1) 0%, var(--bg-2) 100%);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+      scroll-behavior:smooth;
+      overflow-x:hidden;
+    }
+    a{color:inherit;text-decoration:none}
+
+    .container{max-width:var(--max-width);margin:0 auto;padding:0 22px}
+
+    /* Header */
+    header{position:sticky;top:18px;z-index:80;padding:10px 0}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.006));padding:10px 14px;border-radius:14px;backdrop-filter: blur(6px);box-shadow:0 8px 30px rgba(2,6,23,0.6)}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,var(--gold-1),var(--gold-2));display:grid;place-items:center;color:#081022;font-family:var(--serif);font-weight:700;font-size:18px}
+    .brand h1{font-family:var(--serif);font-size:14px;margin:0}
+    .brand p{margin:0;color:var(--muted);font-size:12px}
+
+    .nav .links{display:flex;gap:10px;align-items:center}
+    .btn{padding:10px 14px;border-radius:12px;font-weight:600;background:linear-gradient(90deg,var(--gold-1),var(--gold-2));color:#081022;border:none;cursor:pointer;box-shadow:0 10px 28px rgba(3,6,12,0.6);transition:transform .16s ease}
+    .btn:active{transform:translateY(1px)}
+    .ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+
+    /* Hero */
+    .hero{min-height:80vh;display:grid;align-items:center;padding:44px 0}
+    .hero-inner{display:grid;grid-template-columns:1fr 460px;gap:36px;align-items:center}
+    .hero-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:30px;border-radius:22px;box-shadow:0 18px 60px rgba(2,6,23,0.6)}
+    .hero-title{font-family:var(--serif);font-size:52px;letter-spacing:-1px;margin:0 0 8px;color:linear-gradient(90deg,var(--gold-1),var(--gold-2))}
+    .hero-sub{color:var(--muted);margin:0 0 16px;font-size:16px}
+
+    /* silk texture overlay (subtle) */
+    .silk{position:absolute;left:0;top:0;right:0;height:40vh;pointer-events:none;opacity:0.07;background-image:radial-gradient(circle at 10% 30%, rgba(255,215,120,0.06), transparent 10%), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="600" height="200"></svg>');mix-blend-mode:overlay}
+
+    /* Photo stack */
+    .photo-stack{display:grid;gap:14px}
+    .photo{border-radius:16px;overflow:hidden;aspect-ratio:4/5;background:var(--card);box-shadow:0 12px 36px rgba(2,6,23,0.6);position:relative}
+    .photo img{width:100%;height:100%;object-fit:cover;display:block}
+
+    /* Sections */
+    section{padding:80px 0}
+    .section-title{font-size:18px;margin:0 0 18px;color:var(--muted);font-weight:600}
+
+    /* Designs: horizontal scroll gallery */
+    .designs-wrap{position:relative}
+    .designs{display:flex;gap:22px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory}
+    .designs::-webkit-scrollbar{height:10px}
+    .designs::-webkit-scrollbar-thumb{background:linear-gradient(90deg,var(--gold-1),var(--gold-2));border-radius:8px}
+    .design-card{min-width:360px;flex:0 0 360px;border-radius:16px;overflow:hidden;scroll-snap-align:center;box-shadow:0 18px 48px rgba(2,6,23,0.6);background:linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.01))}
+    .design-card img{width:100%;height:260px;object-fit:cover;display:block}
+    .design-meta{padding:14px}
+    .design-meta h4{margin:0 0 8px;font-family:var(--serif)}
+    .design-meta p{margin:0;color:var(--muted);font-size:14px}
+
+    /* Scrapbook */
+    .scrap-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .note{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:16px;border-radius:14px;min-height:120px;box-shadow:0 12px 36px rgba(2,6,23,0.5)}
+    .note h5{margin:0 0 6px;font-family:var(--serif)}
+    .note p{margin:0;color:var(--muted);font-size:14px}
+
+    /* Horny (vault) */
+    .vault{position:relative;border-radius:16px;padding:22px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.006));box-shadow:0 18px 48px rgba(2,6,23,0.6)}
+    .vault-locked{display:grid;place-items:center;padding:36px;border-radius:12px;background:linear-gradient(90deg, rgba(3,8,18,0.6), rgba(3,10,22,0.6));border:1px solid rgba(255,215,120,0.06)}
+    .vault-blur{filter:blur(6px);opacity:0.9}
+    .vault-unlocked{display:none}
+    .vault.revealed .vault-unlocked{display:block}
+    .vault.revealed .vault-locked{display:none}
+
+    /* responsive */
+    @media (max-width:1024px){
+      .hero-inner{grid-template-columns:1fr}
+      .design-card{min-width:300px;flex-basis:300px}
+      .scrap-grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:560px){
+      .design-card{min-width:86%;flex-basis:86%}
+      .scrap-grid{grid-template-columns:1fr}
+      .hero-title{font-size:34px}
+    }
+
+    /* animations */
+    .fade-in{opacity:0;transform:translateY(10px);transition:opacity .6s ease,transform .6s ease}
+    .fade-in.visible{opacity:1;transform:none}
+
+    /* helper */
+    .muted{color:var(--muted)}
+    .center{text-align:center}
+    .small{font-size:13px;color:var(--muted)}
+    .gold-text{color:var(--gold-2);font-weight:700}
+  </style>
+</head>
+<body>
+
+<!--
+  Royal Birthday Single HTML
+  --------------------------
+  HOW TO USE:
+  - Save this file as e.g. birthday-royal.html and open locally.
+  - Replace image placeholders in /images/:
+      images/design1.jpg .. design6.jpg  (for Designs)
+      images/photo1.jpg .. photo6.jpg    (for Hero & Scrapbook placeholders)
+      images/horny-1.jpg                 (optional preview)
+    If you want me to embed your photos now, upload them in chat and I will produce a new file with them base64-embedded.
+  - Vault password (client-side): "xosw noq" (trimmed, case-sensitive by default).
+  - The password check is client-side JS only. Not cryptographically secure.
+-->
+
+<header class="container" role="banner" aria-label="Top navigation">
+  <div class="nav">
+    <div class="brand">
+      <div class="logo">A</div>
+      <div>
+        <h1 style="font-family:var(--serif);font-size:14px;margin:0">For Aisha</h1>
+        <p class="small">A little royal world for your birthday</p>
+      </div>
+    </div>
+
+    <nav class="links" aria-label="Main">
+      <a class="btn ghost" href="#designs">Designs</a>
+      <a class="btn ghost" href="#scrapbook">Scrapbook</a>
+      <a class="btn" href="#horny">Vault</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero container" id="home" aria-labelledby="hero-heading">
+    <div class="silk" aria-hidden="true"></div>
+
+    <div class="hero-inner fade-in">
+      <div class="hero-card">
+        <h2 id="hero-heading" class="hero-title" style="background:linear-gradient(90deg,var(--gold-1),var(--gold-2));-webkit-background-clip:text;background-clip:text;color:transparent;font-family:var(--serif)">Happy Birthday, Aisha</h2>
+        <p class="hero-sub">This small royal corner is all for you — slow scroll, soft moments, and a private vault for only your eyes.</p>
+
+        <div style="display:flex;gap:12px;margin-top:18px;flex-wrap:wrap">
+          <a class="btn" href="#designs">View Designs</a>
+          <a class="btn ghost" href="#scrapbook">Open Scrapbook</a>
+          <a class="btn" href="#horny">Open Vault</a>
+        </div>
+
+        <p class="small" style="margin-top:14px">Tip: Replace images in <code style="background:#071022;padding:6px;border-radius:8px">/images</code> or upload them here and I'll embed them.</p>
+      </div>
+
+      <aside class="photo-stack" aria-hidden="false">
+        <!-- Hero images: replace these with your favorites -->
+        <div class="photo hero-photo fade-in"><img src="images/photo1.jpg" alt="Couple photo 1" loading="lazy"></div>
+        <div class="photo hero-photo fade-in"><img src="images/photo2.jpg" alt="Couple photo 2" loading="lazy"></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- DESIGNS (Horizontal scroll gallery) -->
+  <section id="designs" class="container fade-in" aria-labelledby="designs-title">
+    <h3 id="designs-title" class="section-title">Designs</h3>
+    <div class="designs-wrap">
+      <div class="designs" role="list" aria-label="Design gallery">
+        <!-- Replace designX.jpg with your designs -->
+        <article class="design-card" role="listitem">
+          <img src="images/design1.jpg" alt="Design 1">
+          <div class="design-meta">
+            <h4>Design One</h4>
+            <p class="muted">A short caption describing this design. Replace with your text.</p>
+          </div>
+        </article>
+
+        <article class="design-card" role="listitem">
+          <img src="images/design2.jpg" alt="Design 2">
+          <div class="design-meta">
+            <h4>Design Two</h4>
+            <p class="muted">Another caption — or leave blank.</p>
+          </div>
+        </article>
+
+        <article class="design-card" role="listitem">
+          <img src="images/design3.jpg" alt="Design 3">
+          <div class="design-meta">
+            <h4>Design Three</h4>
+            <p class="muted">Replace this with your design note.</p>
+          </div>
+        </article>
+
+        <article class="design-card" role="listitem">
+          <img src="images/design4.jpg" alt="Design 4">
+          <div class="design-meta">
+            <h4>Design Four</h4>
+            <p class="muted">Your designs look great here — swap the images.</p>
+          </div>
+        </article>
+
+        <article class="design-card" role="listitem">
+          <img src="images/design5.jpg" alt="Design 5">
+          <div class="design-meta">
+            <h4>Design Five</h4>
+            <p class="muted">Optional caption.</p>
+          </div>
+        </article>
+
+      </div>
+
+      <div style="margin-top:12px" class="small">Scroll horizontally or swipe on mobile to browse designs.</div>
+    </div>
+  </section>
+
+  <!-- SCRAPBOOK -->
+  <section id="scrapbook" class="container fade-in" aria-labelledby="scrapbook-title">
+    <h3 id="scrapbook-title" class="section-title">Scrapbook</h3>
+
+    <div style="display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap">
+      <div style="flex:1;min-width:320px">
+        <div style="margin-bottom:12px" class="small">Leave a memory — saved to this browser.</div>
+        <div class="note">
+          <form id="scrapForm">
+            <label for="noteText" class="small muted">Write a short note:</label>
+            <textarea id="noteText" rows="5" style="width:100%;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:inherit"></textarea>
+            <div style="display:flex;gap:10px;margin-top:10px">
+              <button class="btn" type="submit">Save</button>
+              <button id="clearAll" type="button" class="ghost btn">Clear All</button>
+            </div>
+            <div id="scrapStatus" class="small" style="margin-top:8px;color:var(--muted)"></div>
+          </form>
+        </div>
+      </div>
+
+      <div style="flex:2;min-width:320px">
+        <div id="notesGrid" class="scrap-grid" aria-live="polite">
+          <!-- saved notes will appear here -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HORNY (Vault - Locked) -->
+  <section id="horny" class="container fade-in" aria-labelledby="vault-title">
+    <h3 id="vault-title" class="section-title">Private Vault</h3>
+
+    <div class="vault" id="vault">
+      <!-- Locked view -->
+      <div class="vault-locked" id="vaultLocked">
+        <div style="max-width:560px;text-align:center">
+          <h4 style="margin:0 0 8px;font-family:var(--serif)">This area is private</h4>
+          <p class="small muted">Enter the passphrase to reveal the private messages and intimate notes. For your eyes only.</p>
+
+          <div style="margin-top:14px;display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap">
+            <input id="vaultInput" placeholder="Enter passphrase" style="padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit" aria-label="Vault passphrase">
+            <button id="vaultUnlock" class="btn">Unlock</button>
+          </div>
+
+          <div id="vaultMsg" class="small" style="margin-top:10px;color:var(--muted)"></div>
+          <div style="margin-top:12px;font-size:12px;color:rgba(255,255,255,0.06)">Hint: It's a short phrase you set earlier.</div>
+        </div>
+      </div>
+
+      <!-- Unlocked view (hidden until unlocked) -->
+      <div class="vault-unlocked" id="vaultUnlocked" aria-hidden="true">
+        <div style="display:flex;gap:18px;flex-wrap:wrap">
+          <div style="flex:1;min-width:280px">
+            <div style="padding:12px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.01))">
+              <h4 style="margin:0 0 8px;font-family:var(--serif)">Private Messages</h4>
+              <p class="muted">This is a tasteful, intimate space. Replace with your personalised notes, confessions, or photos.</p>
+            </div>
+
+            <div style="margin-top:12px">
+              <img src="images/horny-1.jpg" alt="Private preview" style="width:100%;height:auto;border-radius:12px;display:block;box-shadow:0 12px 36px rgba(2,6,23,0.6)">
+            </div>
+          </div>
+
+          <div style="flex:1;min-width:280px">
+            <div style="padding:12px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.01))">
+              <h5 style="margin:0 0 8px;font-family:var(--serif)">Write a private note</h5>
+              <textarea id="privateText" rows="6" style="width:100%;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:inherit"></textarea>
+              <div style="display:flex;gap:10px;margin-top:8px">
+                <button id="savePrivate" class="btn">Save (local)</button>
+                <button id="clearPrivate" type="button" class="ghost btn">Clear</button>
+              </div>
+              <div id="privateStatus" class="small" style="margin-top:8px;color:var(--muted)"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:12px" class="small muted">Note: The passphrase is stored in the file for unlocking in-client. Keep the file safe for privacy.</div>
+  </section>
+
+  <footer class="container" role="contentinfo" style="padding:44px 0">
+    <div style="display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap">
+      <div style="font-weight:600">Made with ♥</div>
+      <div class="small muted">&copy; <span id="year"></span> — Enjoy the surprise</div>
+    </div>
+  </footer>
+
+</main>
+
+<!-- Scripts -->
+<script>
+  // Fill year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Simple reveal on scroll
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting) e.target.classList.add('visible');
+    })
+  }, {threshold:0.12});
+  document.querySelectorAll('.fade-in').forEach(el=>io.observe(el));
+
+  // Image error fallback (shows placeholder svg)
+  document.querySelectorAll('img').forEach(img=>{
+    img.addEventListener('error', ()=>{
+      img.src = 'data:image/svg+xml;utf8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600"><rect width="100%" height="100%" fill="#071022"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#bfcbd6" font-family="Poppins,Arial" font-size="18">Replace /images/* with your photos</text></svg>`);
+    });
+  });
+
+  /* =======================
+     SCRAPBOOK (localStorage)
+     ======================= */
+  const scrapForm = document.getElementById('scrapForm');
+  const noteText = document.getElementById('noteText');
+  const notesGrid = document.getElementById('notesGrid');
+  const scrapStatus = document.getElementById('scrapStatus');
+  const clearAll = document.getElementById('clearAll');
+
+  function loadNotes(){
+    const notes = JSON.parse(localStorage.getItem('royal_scrap_notes') || '[]');
+    notesGrid.innerHTML = '';
+    if(notes.length === 0){
+      notesGrid.innerHTML = '<div class="small muted">No notes yet — leave the first memory.</div>';
+      scrapStatus.textContent = '';
+      return;
+    }
+    notes.forEach((n, idx) => {
+      const card = document.createElement('div');
+      card.className = 'note fade-in';
+      const when = new Date(n.when).toLocaleString();
+      card.innerHTML = `<h5>${n.title || 'Memory'}</h5><p>${escapeHtml(n.text)}</p><div class="small muted" style="margin-top:8px">${when} <button data-idx="${idx}" class="ghost btn" style="margin-left:8px;padding:6px 8px">Delete</button></div>`;
+      notesGrid.appendChild(card);
+      // delete handler
+      card.querySelector('button[data-idx]').addEventListener('click', (e)=>{
+        const i = Number(e.target.getAttribute('data-idx'));
+        notes.splice(i,1);
+        localStorage.setItem('royal_scrap_notes', JSON.stringify(notes));
+        loadNotes();
+      });
+    });
+    // Observe new nodes to animate
+    document.querySelectorAll('.fade-in').forEach(el=>io.observe(el));
+    scrapStatus.textContent = `Saved notes: ${notes.length}`;
+  }
+
+  scrapForm.addEventListener('submit', (e)=>{
+    e.preventDefault();
+    const v = noteText.value.trim();
+    if(!v){ scrapStatus.textContent = 'Write something first.'; return; }
+    const arr = JSON.parse(localStorage.getItem('royal_scrap_notes') || '[]');
+    arr.unshift({text:v,when:new Date().toISOString()});
+    localStorage.setItem('royal_scrap_notes', JSON.stringify(arr));
+    noteText.value = '';
+    loadNotes();
+  });
+
+  clearAll.addEventListener('click', ()=>{
+    if(!confirm('Clear all scrapbook notes?')) return;
+    localStorage.removeItem('royal_scrap_notes');
+    loadNotes();
+  });
+
+  loadNotes();
+
+  /* ==============
+     VAULT (private)
+     ============== */
+  // Default passphrase you provided (trimmed match)
+  const VAULT_PASSPHRASE = 'xosw noq';
+  const vault = document.getElementById('vault');
+  const vaultLocked = document.getElementById('vaultLocked');
+  const vaultUnlocked = document.getElementById('vaultUnlocked');
+  const vaultInput = document.getElementById('vaultInput');
+  const vaultUnlock = document.getElementById('vaultUnlock');
+  const vaultMsg = document.getElementById('vaultMsg');
+
+  const privateText = document.getElementById('privateText');
+  const savePrivate = document.getElementById('savePrivate');
+  const clearPrivate = document.getElementById('clearPrivate');
+  const privateStatus = document.getElementById('privateStatus');
+
+  // load private text if saved
+  function loadPrivate(){
+    const v = localStorage.getItem('royal_private_note');
+    if(v) privateText.value = v;
+  }
+  loadPrivate();
+
+  vaultUnlock.addEventListener('click', ()=>{
+    const attempt = (vaultInput.value || '').trim();
+    if(!attempt){ vaultMsg.textContent = 'Enter passphrase.'; return; }
+    if(attempt === VAULT_PASSPHRASE){
+      vault.classList.add('revealed');
+      vaultUnlocked.setAttribute('aria-hidden','false');
+      vaultLocked.setAttribute('aria-hidden','true');
+      // Focus private text
+      privateText.focus();
+    } else {
+      vaultMsg.textContent = 'Incorrect passphrase.';
+    }
+  });
+
+  // allow Enter key
+  vaultInput.addEventListener('keydown', (e)=>{
+    if(e.key === 'Enter'){ vaultUnlock.click(); }
+  });
+
+  // private note save / clear
+  savePrivate.addEventListener('click', ()=>{
+    const v = privateText.value.trim();
+    if(!v){ privateStatus.textContent = 'Write something to save.'; return; }
+    localStorage.setItem('royal_private_note', v);
+    privateStatus.textContent = 'Saved locally.';
+  });
+
+  clearPrivate.addEventListener('click', ()=>{
+    if(!confirm('Clear saved private note?')) return;
+    localStorage.removeItem('royal_private_note');
+    privateText.value = '';
+    privateStatus.textContent = 'Cleared.';
+  });
+
+  /* ==========================
+     small utilities & escape
+     ========================== */
+  function escapeHtml(unsafe){
+    return unsafe.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+                 .replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+  }
+
+  // keyboard shortcut: press "v" to jump to vault (for quick testing)
+  document.addEventListener('keydown', (e)=>{
+    if(e.key === 'v' && (document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA')){
+      location.hash = '#horny';
+    }
+  });
+</script>
+</body>
+</html>
